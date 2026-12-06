@@ -154,6 +154,35 @@ fn main() {
 
     let elapsed = start.elapsed();
     println!("took {:?}", elapsed);
+
+    // part 2
+    explore_part2(&instructions);
+}
+
+fn explore_part2(instructions: &[Op]) {
+
+    let start = Instant::now();
+    let mut valid_instructon_sets = HashSet::<usize>::new();
+    let mut displays_to_check = Vec::<usize>::new();
+    displays_to_check.push(0);
+
+    while displays_to_check.len() != 0 {
+        let display = displays_to_check.pop();
+        for instruction in instructions {
+            let value = instruction.calculate(display.expect("the display to be available"));
+
+            if value <= 9999 {
+                if valid_instructon_sets.insert(value) {
+                    displays_to_check.push(value);
+                }
+            }
+        }
+    }
+
+    println!("{}", valid_instructon_sets.iter().sum::<usize>());
+
+    let elapsed = start.elapsed();
+    println!("took {:?}", elapsed);
 }
 
 fn explore<'op>(prefix: &mut Vec<&'op Op>, display: usize, instructions: &'op [Op], max_len: usize, valid_instructon_sets: &mut HashSet::<usize>) {
