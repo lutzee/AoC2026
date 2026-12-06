@@ -9,7 +9,9 @@ use std::time::Instant;
 // 2. The absolute maximum is input with trailing ? trimmed, they don't matter here
 
 fn main() {
-    let start = Instant::now();
+    let mut start = Instant::now();
+
+    // Part 1
     let file = open_file("./input").expect("The input file to open");
 
     let mut final_total = 0;
@@ -23,7 +25,20 @@ fn main() {
 
     println!("{final_total}");
 
-    let elapsed = start.elapsed();
+    let mut elapsed = start.elapsed();
+    println!("took {:?}", elapsed);
+
+    // Part 2
+    start = Instant::now();
+
+    let mut input = fs::read_to_string("./input").expect("the input file to be read");
+
+    input.retain(|c| c != '\n');
+    let result = process(&input);
+
+    println!("{result}");
+
+    elapsed = start.elapsed();
     println!("took {:?}", elapsed);
 }
 
